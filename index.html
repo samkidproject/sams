@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMS Quotes - Muslim Flyer Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        #canvas-container {
+            aspect-ratio: 4 / 5;
+            max-width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        input[type="range"] { accent-color: #334155; }
+        .color-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-20">
+
+    <header class="bg-white border-b border-slate-200 p-6 mb-8 shadow-sm">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight italic">SAMS Quotes</h1>
+            <p class="text-slate-500 mt-1 uppercase tracking-widest text-xs font-semibold">Sahabat Adhyaksa Meniti Sunnah</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-10">
+        
+        <!-- Form Kontrol -->
+        <div class="space-y-6 order-2 lg:order-1">
+            
+            <!-- Konten Section -->
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Konten & Identitas
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 tracking-wider">Kutipan</label>
+                        <textarea id="input-quote" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-slate-400 outline-none transition-all text-sm" placeholder="Tulis kutipan..."></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 tracking-wider">Tokoh/Narator</label>
+                            <input type="text" id="input-speaker" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-slate-400 outline-none text-sm" placeholder="Nama">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 tracking-wider">Sumber</label>
+                            <input type="text" id="input-source" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-slate-400 outline-none text-sm" placeholder="Contoh: HR. Muslim">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 tracking-wider">Teks Bar Bawah</label>
+                            <input type="text" id="input-footer" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-slate-400 outline-none text-sm" placeholder="@username">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 tracking-wider">Upload Logo Baru</label>
+                            <input type="file" id="input-logo" accept="image/*" class="w-full text-[10px] text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-full file:border-0 file:bg-slate-200 file:text-slate-700 hover:file:bg-slate-300 transition-all cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gaya & Background Section -->
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Background & Warna
+                </h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 tracking-wider">Upload Background Kustom</label>
+                        <input type="file" id="input-bg" accept="image/*" class="w-full text-[10px] text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-full file:border-0 file:bg-emerald-100 file:text-emerald-700 hover:file:bg-emerald-200 transition-all cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-3 tracking-wider">Pilih Palet Tema</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 h-64 overflow-y-auto pr-2 custom-scrollbar" id="theme-grid">
+                            <!-- Tema akan dibuat oleh JS -->
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6 pt-2 border-t border-slate-100">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Ukuran Font</label>
+                            <input type="range" id="range-size" min="30" max="100" value="55" class="w-full">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Overlay Gelap</label>
+                            <input type="range" id="range-overlay" min="0" max="100" value="50" class="w-full">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <button id="btn-download" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-4 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Download samsquote
+            </button>
+        </div>
+
+        <!-- Preview Area -->
+        <div class="order-1 lg:order-2">
+            <div class="sticky top-8">
+                <div id="canvas-container" class="rounded-3xl overflow-hidden bg-white border border-slate-200">
+                    <canvas id="quoteCanvas" width="1080" height="1350" class="w-full h-full"></canvas>
+                </div>
+                <p class="mt-4 text-center text-sm text-slate-400 font-medium tracking-wide">4:5 PORTRAIT PREVIEW</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const canvas = document.getElementById('quoteCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const themes = [
+            { id: 'earth', name: 'Earth Tone', bg: '#433d3c', text: '#f5ebe0', accent: '#d5bdaf', bgUrl: 'https://images.unsplash.com/photo-1541447271487-09612b3f49f7?q=80&w=1080' },
+            { id: 'sage', name: 'Sage Garden', bg: '#2d3a3a', text: '#e9edc9', accent: '#ccd5ae', bgUrl: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1080' },
+            { id: 'midnight', name: 'Midnight Blue', bg: '#1a1c2c', text: '#ffffff', accent: '#5d6d7e', bgUrl: 'https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?q=80&w=1080' },
+            { id: 'minimal_light', name: 'Clean White', bg: '#ffffff', text: '#1e293b', accent: '#94a3b8', bgUrl: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=1080' },
+            { id: 'warm_sunset', name: 'Warm Sunset', bg: '#5d2e46', text: '#ffedd5', accent: '#fb923c', bgUrl: 'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=1080' },
+            { id: 'slate_stone', name: 'Slate Stone', bg: '#334155', text: '#f1f5f9', accent: '#94a3b8', bgUrl: 'https://images.unsplash.com/photo-1533035353720-f1c6a75cd8ab?q=80&w=1080' },
+            { id: 'olive_wood', name: 'Olive Wood', bg: '#3c3d2a', text: '#fdfcf0', accent: '#a4ac86', bgUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1080' },
+            { id: 'desert_sand', name: 'Desert Sand', bg: '#8b5e34', text: '#fff3b0', accent: '#ddb892', bgUrl: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=1080' },
+            { id: 'berry_deep', name: 'Berry Deep', bg: '#2b061e', text: '#f9f4f5', accent: '#e27396', bgUrl: 'https://images.unsplash.com/photo-1518131359043-4e1fd29d8e9d?q=80&w=1080' },
+            { id: 'forest_mist', name: 'Forest Mist', bg: '#132a13', text: '#ecf39e', accent: '#4f772d', bgUrl: 'https://images.unsplash.com/photo-1448375231573-9980f750d1e0?q=80&w=1080' },
+            { id: 'royal_gold', name: 'Royal Gold', bg: '#0d1b2a', text: '#e0e1dd', accent: '#c9ada7', bgUrl: 'https://images.unsplash.com/photo-1502481851512-e9e2529bbbf9?q=80&w=1080' },
+            { id: 'coffee_cream', name: 'Coffee Cream', bg: '#24140e', text: '#ede0d4', accent: '#7f5539', bgUrl: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1080' }
+        ];
+
+        let currentTheme = themes[0];
+        let userLogo = new Image();
+        userLogo.crossOrigin = "anonymous";
+        userLogo.src = "https://lh3.googleusercontent.com/d/1Xp0Rhtw6XdC9YRqhhtZtTZ4pJNc4Ioxf";
+
+        let bgImg = new Image();
+        bgImg.crossOrigin = "anonymous";
+
+        const inputs = ['input-quote', 'input-speaker', 'input-source', 'input-footer', 'range-size', 'range-overlay'].reduce((acc, id) => {
+            acc[id] = document.getElementById(id);
+            return acc;
+        }, {});
+
+        function init() {
+            const themeGrid = document.getElementById('theme-grid');
+            themes.forEach(theme => {
+                const btn = document.createElement('button');
+                btn.className = "flex flex-col items-center gap-2 p-3 border border-slate-100 rounded-xl hover:bg-slate-50 transition-all text-left w-full";
+                btn.onclick = () => {
+                    currentTheme = theme;
+                    bgImg.src = theme.bgUrl;
+                    draw();
+                };
+                btn.innerHTML = `
+                    <div class="flex gap-1 w-full justify-center">
+                        <span class="color-dot" style="background:${theme.bg}"></span>
+                        <span class="color-dot" style="background:${theme.accent}"></span>
+                        <span class="color-dot" style="background:${theme.text}"></span>
+                    </div>
+                    <span class="text-[9px] font-bold text-slate-500 uppercase w-full text-center truncate">${theme.name}</span>
+                `;
+                themeGrid.appendChild(btn);
+            });
+
+            inputs['input-quote'].value = "Janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya.";
+            inputs['input-speaker'].value = "QS. Az-Zumar";
+            inputs['input-source'].value = "Ayat 53";
+            inputs['input-footer'].value = "Sahabat Adhyaksa Meniti Sunnah";
+
+            bgImg.onload = draw;
+            userLogo.onload = draw;
+            bgImg.src = currentTheme.bgUrl;
+
+            Object.values(inputs).forEach(el => el.addEventListener('input', draw));
+            
+            document.getElementById('input-logo').addEventListener('change', (e) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    userLogo = new Image();
+                    userLogo.onload = draw;
+                    userLogo.src = event.target.result;
+                };
+                if(e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
+            });
+
+            document.getElementById('input-bg').addEventListener('change', (e) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    bgImg = new Image();
+                    bgImg.onload = draw;
+                    bgImg.src = event.target.result;
+                };
+                if(e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
+            });
+
+            document.getElementById('btn-download').onclick = () => {
+                const link = document.createElement('a');
+                // Mengatur nama file download menjadi samsquote
+                link.download = `samsquote-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            };
+        }
+
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let lines = [];
+            for (let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + ' ';
+                let testWidth = context.measureText(testLine).width;
+                if (testWidth > maxWidth && n > 0) {
+                    lines.push(line);
+                    line = words[n] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line);
+            lines.forEach((l, i) => {
+                context.fillText(l.trim(), x, y + (i * lineHeight));
+            });
+            return lines.length * lineHeight;
+        }
+
+        function draw() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            
+            ctx.fillStyle = currentTheme.bg;
+            ctx.fillRect(0, 0, w, h);
+            
+            if (bgImg.complete) {
+                const aspect = bgImg.width / bgImg.height;
+                let rw, rh;
+                if (aspect > w/h) { rh = h; rw = h * aspect; }
+                else { rw = w; rh = w / aspect; }
+                ctx.globalAlpha = 1.0;
+                ctx.drawImage(bgImg, (w-rw)/2, (h-rh)/2, rw, rh);
+            }
+
+            ctx.fillStyle = `rgba(0, 0, 0, ${inputs['range-overlay'].value / 100})`;
+            ctx.fillRect(0, 0, w, h);
+
+            if (userLogo.complete && userLogo.naturalWidth !== 0) {
+                const logoMaxSize = 180; 
+                const topMargin = 70;
+                const rightMargin = 70;
+                
+                const imgAspect = userLogo.width / userLogo.height;
+                let dw, dh;
+                if (imgAspect > 1) {
+                    dw = logoMaxSize;
+                    dh = logoMaxSize / imgAspect;
+                } else {
+                    dh = logoMaxSize;
+                    dw = logoMaxSize * imgAspect;
+                }
+                
+                ctx.globalAlpha = 1.0;
+                ctx.drawImage(userLogo, w - dw - rightMargin, topMargin, dw, dh);
+            }
+
+            const margin = 140;
+            const contentW = w - (margin * 2);
+            ctx.textAlign = 'center';
+            
+            ctx.fillStyle = currentTheme.accent;
+            ctx.font = '90px Georgia';
+            ctx.fillText('“', w/2, h/2 - 270);
+
+            const fontSize = parseInt(inputs['range-size'].value);
+            ctx.fillStyle = currentTheme.text;
+            ctx.font = `600 ${fontSize}px Inter`;
+            
+            const paragraphs = inputs['input-quote'].value.split('\n');
+            let totalLinesCount = 0;
+            paragraphs.forEach(p => {
+                const words = p.split(' ');
+                let line = '';
+                for(let n=0; n<words.length; n++) {
+                    let testWidth = ctx.measureText(line + words[n] + ' ').width;
+                    if(testWidth > contentW && n > 0) { line = words[n] + ' '; totalLinesCount++; }
+                    else { line += words[n] + ' '; }
+                }
+                totalLinesCount++;
+            });
+
+            let currentY = (h/2) - ((totalLinesCount * fontSize * 1.4) / 2) + 40;
+            paragraphs.forEach(p => {
+                currentY += wrapText(ctx, p, w/2, currentY, contentW, fontSize * 1.4);
+            });
+
+            ctx.font = 'italic 32px Inter';
+            ctx.fillStyle = currentTheme.accent;
+            let attribution = inputs['input-speaker'].value;
+            if (inputs['input-source'].value) attribution += ` • ${inputs['input-source'].value}`;
+            ctx.fillText(attribution, w/2, currentY + 60);
+
+            const footerBarHeight = 90; 
+            const barY = h - footerBarHeight - 70; 
+            
+            ctx.fillStyle = currentTheme.accent;
+            ctx.globalAlpha = 0.6;
+            ctx.fillRect(0, barY, w, footerBarHeight);
+            
+            ctx.globalAlpha = 1.0;
+
+            const footerText = inputs['input-footer'].value;
+            ctx.font = 'bold 32px Inter';
+            ctx.fillStyle = currentTheme.bg; 
+            ctx.textAlign = 'center';
+            ctx.fillText(footerText, w/2, barY + (footerBarHeight / 2) + 11);
+        }
+
+        init();
+    </script>
+</body>
+</html>
