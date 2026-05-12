@@ -209,7 +209,6 @@
 
             document.getElementById('btn-download').onclick = () => {
                 const link = document.createElement('a');
-                // Mengatur nama file download menjadi samsquote
                 link.download = `samsquote-${Date.now()}.png`;
                 link.href = canvas.toDataURL('image/png', 1.0);
                 link.click();
@@ -306,11 +305,21 @@
                 currentY += wrapText(ctx, p, w/2, currentY, contentW, fontSize * 1.4);
             });
 
-            ctx.font = 'italic 32px Inter';
-            ctx.fillStyle = currentTheme.accent;
-            let attribution = inputs['input-speaker'].value;
-            if (inputs['input-source'].value) attribution += ` • ${inputs['input-source'].value}`;
-            ctx.fillText(attribution, w/2, currentY + 60);
+            // PERUBAHAN TATA LETAK TOKOH & SUMBER
+            const speakerName = inputs['input-speaker'].value;
+            const sourceInfo = inputs['input-source'].value;
+
+            // 1. Tampilkan Tokoh (Normal, Tidak Miring)
+            ctx.font = 'bold 36px Inter';
+            ctx.fillStyle = currentTheme.text;
+            ctx.fillText(speakerName, w/2, currentY + 70);
+
+            // 2. Tampilkan Sumber (Lebih Kecil, di Bawah Tokoh)
+            if (sourceInfo) {
+                ctx.font = '300 24px Inter';
+                ctx.fillStyle = currentTheme.accent;
+                ctx.fillText(sourceInfo, w/2, currentY + 110);
+            }
 
             const footerBarHeight = 90; 
             const barY = h - footerBarHeight - 70; 
